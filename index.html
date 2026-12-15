@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>機器持ち出し申請</title>
+<meta property="og:title" content="機器持ち出し申請">
+<meta property="og:description" content="測定器・工具の持ち出し申請はこちらから">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="機器申請">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+<script>
+  // Apps Script の申請画面を枠なしで表示する（?page=admin などはそのまま渡す）
+  var APP = 'https://script.google.com/macros/s/AKfycbyJR8osBykOSiOWAdesUHJyT_DxHMHOw7yNxbwNI5kwHrqo8LAlpEbMIcxbBd_Xiq9C8Q/exec';
+  var f = document.createElement('iframe');
+  f.src = APP + location.search;
+  f.allow = 'clipboard-write';
+  document.body.appendChild(f);
+</script>
+</body>
+</html>
