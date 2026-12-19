@@ -27,7 +27,12 @@
   var f = document.createElement('iframe');
   // 一度申請した人の名前を覚えておき、申請画面に渡す（次回から自動で選ばれる）
   var me = ''; try { me = localStorage.getItem('kiki-me') || ''; } catch (x) {}
-  f.src = APP + location.search + (me ? (location.search ? '&' : '?') + 'me=' + encodeURIComponent(me) : '');
+  // 管理者がこの端末で一度PINを入れていれば、申請画面に「管理」ボタンを出す
+  var adm = ''; try { adm = localStorage.getItem('kiki-admin') || ''; } catch (x) {}
+  var q = [];
+  if (me) q.push('me=' + encodeURIComponent(me));
+  if (adm === '1') q.push('adm=1');
+  f.src = APP + location.search + (q.length ? (location.search ? '&' : '?') + q.join('&') : '');
   f.allow = 'clipboard-write';
   // 読み込み中は案内を出し、画面ができたら切り替える
   f.onload = function () { setTimeout(function () { f.className = 'on'; }, 600); };
@@ -36,6 +41,7 @@
   window.addEventListener('message', function (e) {
     if (e.data === 'kiki-close') { try { window.close(); } catch (x) {} }
     if (typeof e.data === 'string' && e.data.indexOf('kiki-me:') === 0) { try { localStorage.setItem('kiki-me', e.data.slice(8)); } catch (x) {} }
+    if (e.data === 'kiki-admin:1' || e.data === 'kiki-admin:0') { try { localStorage.setItem('kiki-admin', e.data.slice(-1)); } catch (x) {} }
     // 申請画面と管理画面の切り替え
     if (typeof e.data === 'string' && e.data.indexOf('kiki-go:') === 0) {
       try { e.source.postMessage('kiki-ack', '*'); } catch (x) {}
