@@ -25,6 +25,11 @@
   // 申請画面の「申請終了」で閉じる（閉じられない環境では申請画面側で閉じ方を案内）
   window.addEventListener('message', function (e) {
     if (e.data === 'kiki-close') { try { window.close(); } catch (x) {} }
+    // 申請画面と管理画面の切り替え
+    if (typeof e.data === 'string' && e.data.indexOf('kiki-go:') === 0) {
+      try { e.source.postMessage('kiki-ack', '*'); } catch (x) {}
+      location.search = e.data === 'kiki-go:admin' ? '?page=admin' : '';
+    }
   });
 </script>
 </body>
